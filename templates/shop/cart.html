@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Your Cart</h1>
+
+{% if products %}
+<table>
+  <tr>
+    <th>Product</th>
+    <th>Price</th>
+    <th>Quantity</th>
+    <th>Subtotal</th>
+  </tr>
+  {% for item in products %}
+  <tr>
+    <td>{{ item.product.name }}</td>
+    <td>${{ item.product.price }}</td>
+    <td>{{ item.quantity }}</td>
+    <td>${{ item.product.price * item.quantity }}</td>
+  </tr>
+  {% endfor %}
+</table>
+
+<p>Total: ${{ total }}</p>
+<a href="{{ url_for('shop.checkout') }}">Checkout</a>
+
+{% else %}
+<p>Your cart is empty.</p>
+{% endif %}
+{% endblock %}
